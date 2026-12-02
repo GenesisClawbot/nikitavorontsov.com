@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e4">
+  <title>I asked an AI to make a D&amp;D mimic I’d actually print | Nikita Vorontsov</title>
+  <meta name="description" content="Can an AI agent make a D&amp;D miniature worth printing? I compared two Blender runs, checked the STL meshes, and caught a first-layer failure in PrusaSlicer.">
+  <link rel="canonical" href="https://nikitavorontsov.com/blog/blender-mimic-print-test/">
+  <link rel="icon" href="/assets/home/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/home/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/home/fonts/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/blog/blog.css?v=blog-presentation-3">
+  <link rel="stylesheet" href="assets/article.css">
+  <script defer src="/analytics.js"></script>
+  <meta property="og:site_name" content="Nikita Vorontsov">
+  <meta property="og:title" content="I asked an AI to make a D&amp;D mimic I’d actually print">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Can an AI agent make a D&amp;D miniature worth printing? I compared two Blender runs, checked the STL meshes, and caught a first-layer failure in PrusaSlicer.">
+  <meta property="og:url" content="https://nikitavorontsov.com/blog/blender-mimic-print-test/">
+  <meta property="og:image" content="https://nikitavorontsov.com/blog/blender-mimic-print-test/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Blender render of the Gilded Maw, a brass-trimmed D&amp;D mimic with a blue eye, a pink tongue and crab claws.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I asked an AI to make a D&amp;D mimic I’d actually print">
+  <meta name="twitter:description" content="Can an AI agent make a D&amp;D miniature worth printing? I compared two Blender runs, checked the STL meshes, and caught a first-layer failure in PrusaSlicer.">
+  <meta name="twitter:image" content="https://nikitavorontsov.com/blog/blender-mimic-print-test/assets/social.jpg">
+  <meta property="article:tag" content="Blender">
+  <meta property="article:tag" content="3D printing">
+  <meta property="article:tag" content="AI evaluation">
+  <meta property="article:tag" content="D&amp;D">
+  <meta property="article:author" content="https://nikitavorontsov.com/#about">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://nikitavorontsov.com/blog/blender-mimic-print-test/#article",
+      "headline": "I asked an AI to make a D&D mimic I’d actually print",
+      "description": "Can an AI agent make a D&D miniature worth printing? I compared two Blender runs, checked the STL meshes, and caught a first-layer failure in PrusaSlicer.",
+      "image": [
+        "https://nikitavorontsov.com/blog/blender-mimic-print-test/assets/social.jpg"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Nikita Vorontsov",
+        "url": "https://nikitavorontsov.com/#about"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Nikita Vorontsov",
+        "url": "https://nikitavorontsov.com/#about"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://nikitavorontsov.com/blog/blender-mimic-print-test/"
+      },
+      "url": "https://nikitavorontsov.com/blog/blender-mimic-print-test/",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://nikitavorontsov.com/blog/#blog"
+      },
+      "keywords": [
+        "Blender",
+        "3D printing",
+        "AI evaluation",
+        "D&D"
+      ],
+      "timeRequired": "PT6M",
+      "datePublished": "2026-12-02"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikitavorontsov.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://nikitavorontsov.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "I asked an AI to make a D&D mimic I’d actually print",
+          "item": "https://nikitavorontsov.com/blog/blender-mimic-print-test/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="blog-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header blog-header">
+    <a class="wordmark" href="/" aria-label="Nikita Vorontsov home">NV<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="/#work">Work</a>
+      <a href="/#experiments">Experiments</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#about">About</a>
+      <a class="contact-link" href="mailto:nikitavorontsov@hotmail.com">Let’s talk
+        <img class="icon" src="/assets/home/icons/arrow-up-right.svg" alt=""></a>
+    </nav>
+  </header>
+  <main id="main-content" class="article-container">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Blender mimic</li></ol></nav>
+    <article class="blog-article mimic-article" aria-labelledby="post-title">
+      <header>
+        <p class="eyebrow byline">Nikita Vorontsov</p>
+        <h1 id="post-title">I asked an AI to make a D&amp;D mimic I’d actually print</h1>
+        <p class="subtitle"><em>Two Blender agents, one brief and a lid that wouldn’t slice as exported.</em></p>
+        <div class="post-meta"><span>6 min read</span><ul class="post-tags" aria-label="Topics"><li>Blender</li><li>3D printing</li><li>AI evaluation</li><li>D&amp;D</li></ul></div>
+      </header>
+      <div class="article-lede"><p>The first thing I got back was a grey box. The lid fit in Blender,
+the tests passed, and I had absolutely no desire to put it on a D&amp;D
+table.</p>
+<p>So I tried again, this time asking for a treasure chest that had just
+started to give itself away. The Gilded Maw came back with crab feet and
+a blue eye where the lock should be. I’d use that. Then PrusaSlicer took
+one look at the lid and told me “There is an object with no extrusions
+in the first layer.”</p>
+</div>
+      <figure class="article-hero"><img src="assets/gilded-maw.webp" alt="A Blender render of the Gilded Maw, a brass-trimmed D&amp;D mimic with a blue eye, a pink tongue and crab claws." width="920" height="920" decoding="async" fetchpriority="high"><figcaption>The Gilded Maw, straight out of Blender. The teeth and claws are in the mesh. The paint, lighting and display stand aren’t in the STL.</figcaption></figure>
+      <nav class="article-contents" aria-label="In this article"><ul>
+  <li><a href="#id-basically-asked-for-a-box">The two runs</a></li>
+  <li><a href="#whats-actually-in-the-files">Checking the STL files</a></li>
+  <li><a href="#the-lid-worked-better-on-its-back">Slicing the lid</a></li>
+  <li><a href="#what-id-change-for-the-next-run">Next test</a></li>
+  </ul></nav>
+      <h2 id="id-basically-asked-for-a-box">I’d basically asked for a box</h2>
+      <p>The first brief specified a little chest with a separate lid and a
+nominal 0.40 mm gap at the sides. Both runs got through all 13 checks.
+I’d also made a deliberately bad fixture with a bridge joining the lid
+to the body. It was still watertight (you can make a perfectly closed
+solid out of two things that aren’t supposed to be stuck together). The
+fit check caught it.</p>
+      <p>Useful for checking the tester. Less useful for figuring out whether
+I’d want to print anything the agent made. I’d pinned down most of the
+decisions that make a mini interesting, then wondered why I got a
+box.</p>
+      <p>For the second run I kept the roughly 32 mm width and the separate
+lid, and let the agents decide what the creature looked like. Both
+started fresh with GPT-6.2 Sol at medium reasoning, Blender 5.3 and
+PrusaSlicer 2.9.2. Each had room for up to two builds and two renders,
+with one revision. One also got four Markdown guides from <a href="https://github.com/EL4CTEO/blender-skills">Blender Agent
+Skills</a> v1.3.5 (core, hard-surface modelling, asset QA and exports).
+I didn’t run anything from the pack.</p>
+      <p>The Gilded Maw was the run <strong>without</strong> the extra guides.
+The other agent went for a shipwreck thing, with corroded green metal
+and little octopus feet. I prefer the Maw. The eye does most of the work
+even when the image is tiny, and from the side you can still tell it
+started out as furniture.</p>
+      <figure class="mimic-figure"><img src="assets/copper-eye.webp" alt="Wreck of the Copper-Eye, a corroded strongbox with curled tentacle feet and a split tongue." width="1050" height="960" decoding="async" loading="lazy"><figcaption>Wreck of the Copper-Eye, the run with the four guides. Its print files show the lid open too; they don’t demonstrate that it will close.</figcaption></figure>
+      <h2 id="whats-actually-in-the-files">What’s actually in the files?</h2>
+      <p>The Maw started out as a pile of overlapping bits: planks, bands,
+gums, teeth and the bits of crab that stick out below the chest. The
+Blender script built up the body and lid separately, then used a voxel
+remesh at about 0.155 mm to turn each pile into one solid. Think of it
+as rebuilding the surface on a very fine 3D grid. It dropped detached
+islands, smoothed the surfaces and reduced the face count. For the
+render it assigned materials back to the new faces based on the nearest
+original surfaces (otherwise there goes the brass trim).</p>
+      <p>I like that approach for a small monster, where I care more about all
+the little bits being attached than about a perfect quad mesh. There’s a
+trade-off, though: clean-up can eat the little details you just added.
+About 0.155 mm in a Blender script says nothing about whether my printer
+can put the tip of a tiny tooth down cleanly.</p>
+      <p>The scene opens with the Maw mid-bite. The two <a href="https://docs.blender.org/manual/en/5.3/files/import_export/stl.html">STLs</a>
+are saved in their <strong>closed</strong> positions. That lets me drop
+them into a scene together and check the lid where it’s meant to sit.
+It’s lift-off; there’s no working hinge. For the Copper-Eye the exported
+lid is already open at 31°, with the tongue in the gap.</p>
+      <p>I re-imported the actual deliverables in a fresh Blender session. The
+checker counted islands, looked for open or non-manifold edges, checked
+the winding (which way the faces point) and tested for intersecting
+triangles between the two parts. Both runs shipped two closed, connected
+shells. The Maw’s lid and body had zero triangle intersections <em>in
+the closed export</em>. The Copper-Eye got zero <em>in its open
+export</em>. The same number answers a different question in each case.
+I haven’t measured clearance around the Maw’s rim or tried seating the
+lid on a real print.</p>
+      <h2 id="the-lid-worked-better-on-its-back">The lid worked better on its
+back</h2>
+      <p>I first sliced the Maw parts as exported, without supports. The body
+produced G-code but warned about low bed adhesion. The lid’s log
+mentioned floating bridge anchors and loose extrusions. It then stopped
+without producing a valid slice. Flipping the lid 180° got me G-code,
+but it still warned about overhangs and loose extrusions. I could have
+mistaken either a good render or a file appearing on disk for a pass
+here.</p>
+      <p>What worked in the separate verification pass was the body upright,
+lid rotated −90° around X, supports on and a 4 mm brim (extra material
+around the first layer to help it stick). Both designs produced G-code
+without a warning on a generic filament-printer profile: 0.4 mm nozzle,
+0.2 mm layers, two perimeters and 15% infill. <a href="https://help.prusa3d.com/article/first-print-with-prusaslicer-2-9_1753">Prusa’s
+first-print guide</a> is a good primer if you haven’t stared at a slicer
+preview before.</p>
+      <figure class="mimic-figure mimic-slice"><img src="assets/maw-lid-toolpaths.webp" alt="Selected extrusion paths from the Gilded Maw lid, showing the first layer and a layer higher up after rotating the lid and adding supports and brim." width="960" height="449" decoding="async" loading="lazy"><figcaption>Selected paths from the supported lid slice. Green is support material, orange is the lid, and purple is the brim. Reconstructed from G-code, so this is a top-down view of individual layers, not a photo of a print.</figcaption></figure>
+      <p>I kept the <strong>as-exported</strong> slice separate from the
+<strong>adjusted</strong> one in the results. Each agent supplied its
+own print notes. I used the same settings on both models for the
+separate check, so I could compare the exports without also comparing
+two sets of advice. I’d still re-slice on the printer I’m going to use
+and check the underside of the tongue and the teeth before leaving it
+alone. I haven’t printed either model yet.</p>
+      <h2 id="what-id-change-for-the-next-run">What I’d change for the next
+run</h2>
+      <p>I’d make the slicer warning part of the loop: run the same baseline
+on each export, give the warning back to the agent and see whether it
+can fix it within one retry. I’d also add a case where a lid looks fine
+when open but can’t close. Ask for both poses and check both; then
+actually print a cheap rim-and-lid test before committing to the most
+detailed version.</p>
+      <p>I wouldn’t rank the skills pack from two models on one prompt. What
+I’d reuse is the harness: keep the render, check the files that will
+actually go to the slicer, and write down which pose each check was done
+in. The next test I care about is whether the agent can get from that
+first-layer error to a setup it can explain, without me picking the
+orientation for it.</p>
+      <details id="slice-receipt"><summary>Exact slicer settings</summary>
+  <p>The verification pass used PrusaSlicer 2.9.2. The command below shows the supported Gilded Maw lid pass. For the body, use <code>--rotate-x 0</code> and substitute the body STL and output name. The original lid export was tested at <code>--rotate-x 0</code> without supports or a brim.</p>
+  <pre><code>prusa-slicer --export-gcode --rotate-x -90 \
+  --layer-height 0.2 --first-layer-height 0.2 --nozzle-diameter 0.4 \
+  --perimeters 2 --fill-density 15% --skirts 0 \
+  --support-material --brim-width 4 --output lid.gcode lid.stl</code></pre>
+  <p>Re-slice for your own printer and material. No physical print or fit was verified.</p></details>
+      <p>If you print minis: would you try this lid on FDM, or go straight to
+resin for the teeth?</p>
+      <p class="after-post"><a href="/blog/">← Back to the blog</a></p>
+    </article>
+  </main>
+  <footer class="blog-footer">
+    <a href="/">Nikita Vorontsov</a>
+    <a href="/blog/">Blog</a>
+    <a href="#main-content">Back to content ↑</a>
+  </footer>
+</body>
+</html>
+

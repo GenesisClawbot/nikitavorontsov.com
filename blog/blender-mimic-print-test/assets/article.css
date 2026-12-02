@@ -1,0 +1,10 @@
+/* Keep the rendered miniature in frame rather than using the wide blog banner crop. */
+.blog-article.mimic-article .article-hero > img {
+  width: min(100%, 620px);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.blog-article.mimic-article .article-hero figcaption { width: min(100%, 620px); }
+.blog-article.mimic-article .mimic-slice > img { width: 100%; }
+.blog-article.mimic-article .mimic-slice figcaption { width: 100%; }
+.blog-article.mimic-article .article-contents { border-block-end: 1px solid var(--blog-line); }
