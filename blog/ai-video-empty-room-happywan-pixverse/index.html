@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f0e4">
+<title>I took the fight out of the reference image | Nikita Vorontsov</title>
+<meta name="description" content="What happened when I gave HappyWan Prime and PixVerse V7 an empty dungeon and two portraits instead of asking them to animate a finished fight composition.">
+<link rel="canonical" href="https://nikitavorontsov.com/blog/ai-video-empty-room-happywan-pixverse/">
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css?v=blog-presentation-3">
+<script defer src="/analytics.js"></script>
+<meta property="og:site_name" content="Nikita Vorontsov">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I took the fight out of the reference image">
+<meta property="og:description" content="What happened when I gave HappyWan Prime and PixVerse V7 an empty dungeon and two portraits instead of asking them to animate a finished fight composition.">
+<meta property="og:url" content="https://nikitavorontsov.com/blog/ai-video-empty-room-happywan-pixverse/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://nikitavorontsov.com/blog/ai-video-empty-room-happywan-pixverse/#article", "headline": "I took the fight out of the reference image", "description": "What happened when I gave HappyWan Prime and PixVerse V7 an empty dungeon and two portraits instead of asking them to animate a finished fight composition.", "url": "https://nikitavorontsov.com/blog/ai-video-empty-room-happywan-pixverse/", "mainEntityOfPage": "https://nikitavorontsov.com/blog/ai-video-empty-room-happywan-pixverse/", "inLanguage": "en-GB", "author": {"@type": "Person", "name": "Nikita Vorontsov", "url": "https://nikitavorontsov.com/#about"}, "isPartOf": {"@id": "https://nikitavorontsov.com/blog/#blog"}, "keywords": ["AI video", "CharGen", "Evals", "HappyWan", "PixVerse"], "timeRequired": "PT5M"}</script>
+</head>
+<body class="blog-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header blog-header">
+    <a class="wordmark" href="/" aria-label="Nikita Vorontsov home">NV<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="/#work">Work</a>
+      <a href="/#experiments">Experiments</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#about">About</a>
+      <a class="contact-link" href="mailto:nikitavorontsov@hotmail.com">Let’s talk
+        <img class="icon" src="/assets/home/icons/arrow-up-right.svg" alt=""></a>
+    </nav>
+  </header>
+
+<main id="main-content" class="article-container">
+<nav class="post-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">AI video direction</li></ol></nav>
+<article class="blog-article" id="article" aria-labelledby="post-title">
+<header><p class="eyebrow byline">Nikita Vorontsov</p><h1 id="post-title">I took the fight out of the reference image</h1><p class="subtitle"><em>What happened when I gave HappyWan Prime and PixVerse V7 an empty dungeon and two portraits instead of asking them to animate a finished fight composition.</em></p><div class="post-meta"><span>5 min read</span><ul class="post-tags" aria-label="Topics"><li>AI video</li><li>CharGen</li><li>Evals</li><li>HappyWan</li><li>PixVerse</li></ul></div></header>
+<p>I can get a lovely still of two people about to hit each other. I was finding it a lot harder to get them to actually do it.</p>
+<p>I was trying to turn a D&amp;D session into a short film for CharGen. The characters had to look like themselves, which made a nicely composed still of the fight seem like a good thing to give the video model. The problem was what happened next. In the early combat takes I kept seeing something the benchmark notes call pose-hopping: the model would move for a bit, then settle back into a shape that looked suspiciously like the painting I’d given it.</p>
+<p>For the next attempt I wanted to keep the characters and lose the pose. I gave it an empty room.</p>
+<h2 id="what-i-actually-sent">What I actually sent</h2>
+<p>There were three references: the vault with nobody in it, a portrait of Raven, and a turnaround of the Mind Flayer (a sheet showing the same character from different angles). No shot of the two fighting. I tried that setup on HappyWan Prime and PixVerse V7. Both saved exports are 10.04 seconds, 720p, 24 frames per second. The report gives me the reference setup and the elapsed times, but I don’t have the full submitted prompt for either take, so I can’t promise identical wording or provider settings.</p>
+<figure>
+<video controls playsinline preload="none" poster="/blog/ai-video-empty-room-happywan-pixverse/poster.svg" aria-label="HappyWan Prime: empty vault and two character references. 246.2 seconds elapsed." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
+<source src="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test5a-bag-of-parts-hw.mp4" type="video/mp4">
+</video>
+<figcaption>
+HappyWan Prime: empty vault and two character references. 246.2 seconds elapsed. <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test5a-bag-of-parts-hw.mp4">Open video</a>
+</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" aria-label="PixVerse V7: same reference setup. 72.3 seconds elapsed." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
+<source src="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test5b-bag-of-parts-pv7.mp4" type="video/mp4">
+</video>
+<figcaption>
+PixVerse V7: same reference setup. 72.3 seconds elapsed. <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test5b-bag-of-parts-pv7.mp4">Open video</a>
+</figcaption>
+</figure>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr class="header">
+<th>This run</th>
+<th style="text-align: right;">HappyWan Prime</th>
+<th style="text-align: right;">PixVerse V7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Elapsed time in the run report</td>
+<td style="text-align: right;">246.2 s</td>
+<td style="text-align: right;">72.3 s</td>
+</tr>
+<tr class="even">
+<td>Cuts counted by the automated reviewer</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>Combat impact, same reviewer</td>
+<td style="text-align: right;">7/10</td>
+<td style="text-align: right;">7/10</td>
+</tr>
+<tr class="even">
+<td>Character consistency, same reviewer</td>
+<td style="text-align: right;">7/10</td>
+<td style="text-align: right;">7/10</td>
+</tr>
+</tbody>
+</table></div>
+<p>If I were waiting at my desk to see whether a shot was even worth keeping, I’d pick the 72-second result first. The roughly three-minute difference matters more to me at that point than whether a reviewer gave one pacing score a 6 and the other a 7. I wouldn’t use one run to promise that difference to someone paying to generate a video. Those are elapsed times as recorded, not separate measurements of queue time and compute.</p>
+<h2 id="what-id-keep-from-each-take">What I’d keep from each take</h2>
+<p>The PixVerse opening does something I wanted from the hand-staged stills: it puts the camera low and makes Raven close the distance. There’s a good top-down knockback into the liquid afterwards. At about six to seven seconds the grapple gets harder to read. I can see the bodies move, but the weapon placement isn’t doing much to tell me who has hold of what.</p>
+<p>The HappyWan take gives me the shield sparks and a great big purple splash. I also get the odd shift in the polearm grip and a slightly abrupt transition from being knocked back to recovering. Those two bits would get trimmed or rebuilt if I kept the take. The useful comparison is where I’d make that edit, not which column gets a green tick.</p>
+<p>The two extra cuts on HappyWan surprised me. A different 12-second PixVerse blitz in the same set got seven detected cuts, and the PixVerse anime take got ten. It’d be easy to turn that into a rule about which model cuts faster. The direct pair is a useful objection to that rule. I asked the reviewer to count cuts, but I’d still mark them by hand before I put ticks on a timeline (an impact flash and a proper cut can fool a detector in different ways).</p>
+<h2 id="then-i-tried-pulling-the-camera-back">Then I tried pulling the camera back</h2>
+<p>The <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test3-tempo-curve-film.mp4">24-second film</a> ends with a crane out over the dungeon. That’s the shot where the size of the bridge is supposed to tell you how much trouble the party is in. Look near the end: Raven reads enormous against the figures on the bridge. I had character references, but the shot needed a reference for how <em>big the people were in the room</em>.</p>
+<p>I’d use the posed image differently there. For the duel, a finished fight still can give the renderer a pose to keep returning to. For the wide reveal I actually want it tied to something: a high, composed frame where the bridge, the pool and the people already have the right relationship. Adding that wide frame is a proposed fix for this particular failure, not a result from a paired rerun.</p>
+<p>In CharGen I’d put that decision in the shot plan. A fast exchange gets the empty set and a small cast. A scale reveal gets an end frame with the people in place. A transformed object may need a start and an end image. The planner should say which job each reference has before I pay for the render. Otherwise I have to work it out from a beautiful clip of the wrong thing.</p>
+<h2 id="the-test-id-run-before-making-this-a-default">The test I’d run before making this a default</h2>
+<p>I’d reuse the same 10-second brief on one model first. Both sets would have the same vault and character references. I’d swap only one image slot: a composed mid-fight still in one arm, a neutral still in the other. Repeat both arms, keep every result and mark three things before opening the files: how long the characters hang on a pose, whether weapon contact reads on first watch, and whether the set visibly reacts. Then run the same swap on the other model. The earlier posed takes differed in other ways, so they give me the hypothesis, not the isolated effect.</p>
+<p>For scale I’d do a separate test. Keep the last camera move and swap only the final reference, then measure the figure against the same bridge feature in the last frame. The two ideas can fail independently, which is exactly why I want different defaults rather than a single rule for reference images.</p>
+
+<section aria-labelledby="more-in-series"><h2 id="more-in-series">More in this series</h2><ul><li><a href="/blog/automating-ai-video-direction-char-gen/">My AI video director wouldn’t let the scene breathe</a></li><li><a href="/blog/ai-video-ffmpeg-two-frame-impact/">I asked the video model for two black-and-white frames</a></li></ul></section>
+</article>
+</main>
+  <footer class="blog-footer">
+    <a href="/">Nikita Vorontsov</a>
+    <a href="/blog/">Blog</a>
+    <a href="#main-content">Back to content ↑</a>
+  </footer>
+</body>
+</html>
+
