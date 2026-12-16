@@ -16,8 +16,15 @@
 <meta property="og:title" content="I asked the video model for two black-and-white frames">
 <meta property="og:description" content="What a D&amp;D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.">
 <meta property="og:url" content="https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/#article", "headline": "I asked the video model for two black-and-white frames", "description": "What a D&D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.", "url": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "mainEntityOfPage": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "inLanguage": "en-GB", "author": {"@type": "Person", "name": "Nikita Vorontsov", "url": "https://nikitavorontsov.com/#about"}, "isPartOf": {"@id": "https://nikitavorontsov.com/blog/#blog"}, "keywords": ["AI video", "CharGen", "FFmpeg", "Evals", "PixVerse"], "timeRequired": "PT5M"}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rendered frame from the PixVerse V7 anime fight test.">
+<meta name="twitter:image" content="https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/share.jpg">
+<meta name="twitter:image:alt" content="A rendered frame from the PixVerse V7 anime fight test.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/#article", "headline": "I asked the video model for two black-and-white frames", "description": "What a D&D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.", "url": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "mainEntityOfPage": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "inLanguage": "en-GB", "author": {"@type": "Person", "name": "Nikita Vorontsov", "url": "https://nikitavorontsov.com/#about"}, "isPartOf": {"@id": "https://nikitavorontsov.com/blog/#blog"}, "keywords": ["AI video", "CharGen", "FFmpeg", "Evals", "PixVerse"], "timeRequired": "PT5M", "image": ["https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/share.jpg"]}</script>
 </head>
 <body class="blog-body">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,7 +47,7 @@
 <p>I put a two-frame black-and-white flash in a fight prompt. I could have cut those two frames in myself in less time than it took to see whether the model had read the line.</p>
 <p>The reason I tried it was that the fight came from a D&amp;D recap, and I wanted the psychic hit to feel like it interrupted the picture. In an anime test I used PixVerse V7 to try fast cuts, the exaggerated perspective you get when something comes right up to the lens, and that little monochrome jolt. The <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test2-sakuga-anime-pv7.mp4">take</a> ran for 12.04 seconds. The automated review counted ten cuts and didn’t find the flash. It liked the pace, which meant I was about to rerun a usable clip for something that lasts less than a tenth of a second.</p>
 <figure>
-<video controls playsinline preload="none" aria-label="Original PixVerse anime test. The automated review flagged the missing monochrome flash." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
+<video controls playsinline preload="none" poster="/blog/ai-video-ffmpeg-two-frame-impact/anime-poster.jpg" aria-label="Original PixVerse anime test. The automated review flagged the missing monochrome flash." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
 <source src="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test2-sakuga-anime-pv7.mp4" type="video/mp4">
 </video>
 <figcaption>
