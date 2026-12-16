@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f0e4">
+<title>I asked the video model for two black-and-white frames | Nikita Vorontsov</title>
+<meta name="description" content="What a D&amp;D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.">
+<link rel="canonical" href="https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/">
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css?v=blog-presentation-3">
+<script defer src="/analytics.js"></script>
+<meta property="og:site_name" content="Nikita Vorontsov">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I asked the video model for two black-and-white frames">
+<meta property="og:description" content="What a D&amp;D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.">
+<meta property="og:url" content="https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/#article", "headline": "I asked the video model for two black-and-white frames", "description": "What a D&D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.", "url": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "mainEntityOfPage": "https://nikitavorontsov.com/blog/ai-video-ffmpeg-two-frame-impact/", "inLanguage": "en-GB", "author": {"@type": "Person", "name": "Nikita Vorontsov", "url": "https://nikitavorontsov.com/#about"}, "isPartOf": {"@id": "https://nikitavorontsov.com/blog/#blog"}, "keywords": ["AI video", "CharGen", "FFmpeg", "Evals", "PixVerse"], "timeRequired": "PT5M"}</script>
+</head>
+<body class="blog-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header blog-header">
+    <a class="wordmark" href="/" aria-label="Nikita Vorontsov home">NV<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="/#work">Work</a>
+      <a href="/#experiments">Experiments</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#about">About</a>
+      <a class="contact-link" href="mailto:nikitavorontsov@hotmail.com">Let’s talk
+        <img class="icon" src="/assets/home/icons/arrow-up-right.svg" alt=""></a>
+    </nav>
+  </header>
+
+<main id="main-content" class="article-container">
+<nav class="post-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">AI video direction</li></ol></nav>
+<article class="blog-article" id="article" aria-labelledby="post-title">
+<header><p class="eyebrow byline">Nikita Vorontsov</p><h1 id="post-title">I asked the video model for two black-and-white frames</h1><p class="subtitle"><em>What a D&amp;D video experiment taught me about prompts, frame-exact editing and why a rendered clip needs checking before the next render.</em></p><div class="post-meta"><span>5 min read</span><ul class="post-tags" aria-label="Topics"><li>AI video</li><li>CharGen</li><li>FFmpeg</li><li>Evals</li><li>PixVerse</li></ul></div></header>
+<p>I put a two-frame black-and-white flash in a fight prompt. I could have cut those two frames in myself in less time than it took to see whether the model had read the line.</p>
+<p>The reason I tried it was that the fight came from a D&amp;D recap, and I wanted the psychic hit to feel like it interrupted the picture. In an anime test I used PixVerse V7 to try fast cuts, the exaggerated perspective you get when something comes right up to the lens, and that little monochrome jolt. The <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test2-sakuga-anime-pv7.mp4">take</a> ran for 12.04 seconds. The automated review counted ten cuts and didn’t find the flash. It liked the pace, which meant I was about to rerun a usable clip for something that lasts less than a tenth of a second.</p>
+<figure>
+<video controls playsinline preload="none" aria-label="Original PixVerse anime test. The automated review flagged the missing monochrome flash." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
+<source src="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test2-sakuga-anime-pv7.mp4" type="video/mp4">
+</video>
+<figcaption>
+Original PixVerse anime test. The automated review flagged the missing monochrome flash. <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test2-sakuga-anime-pv7.mp4">Open video</a>
+</figcaption>
+</figure>
+<h2 id="what-belongs-in-the-render">What belongs in the render</h2>
+<p>I had three different instructions tangled up in the prompt. Put a violet discharge on the bridge. Make it travel towards the camera. At the peak, insert exactly two consecutive monochrome frames. The first two describe events I need in the footage. The last describes work I can do on the export.</p>
+<p>For a later action chapter, the exact planning text says:</p>
+<blockquote>
+<p>At the peak, insert exactly two consecutive high-contrast monochrome frames. Show white lightning against black figures. Restore full color immediately.</p>
+</blockquote>
+<p>That’s from the 12-second live-action chapter prompt in the Round 9 report, not a recovered copy of the anime test submission. I keep them separate because I want this to be useful if someone else tries it: instructions that look the same on a blog do matter if they were actually applied to different runs.</p>
+<p>The video still has to give me the moment the discharge peaks. Once I’ve got it, I want to pick that point from the rendered take. Prompt time is not output time (a hit I asked for at a particular second can drift or be absent entirely). I can check the picture, use the waveform as a hint, and keep the frame I chose in the edit list.</p>
+<h2 id="two-frames-is-a-count-not-a-time-window">Two frames is a count, not a time window</h2>
+<p>The skill pack includes an FFmpeg master that stitches the chapters and has a timed desaturate, contrast and invert pass. Its draft filter expresses the flash as an inclusive time window about 84 ms wide. At 24 fps that sounds like two frames. If the start is on a frame boundary, however, frames at 0, 41.7 and 83.3 ms are all inside the interval.</p>
+<p>I tested that boundary with a tiny synthetic 24 fps clip, with the first frame numbered zero. I inverted black to white so I could measure the count; the actual film look comes from the desaturate and invert.</p>
+<pre class="text"><code>between(t,0,0.084)   # synthetic replay: 255 255 255   0   0
+between(n,0,1)       # synthetic replay: 255 255   0   0   0</code></pre>
+<p>I’d conform the decoded clip to 24 fps first, then gate all three appearance filters on the same two frame indexes. At that point the automated check doesn’t even need to understand action films. Compare the stage before the flash with the stage after it, before lossy export, and assert that the intended mask covers two frames. Watch the cut once as a person, too. A correct two-frame flash can still look wrong if I put it on the wind-up.</p>
+<h2 id="i-made-the-same-mistake-with-silence">I made the same mistake with silence</h2>
+<p>In the <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test3-tempo-curve-film.mp4">24-second film</a>, the grapple gives way to a much quieter hold near 18 seconds. The planner asked for absolute silence and a heartbeat. The pack’s assembly helper applies about −28 dB to <em>one</em> audio track during that window and still mixes the bed and any other tracks. That’s a gain setting, not a promise about the loudness of the MP4.</p>
+<p>I sampled the rendered file rather than reading the desired number back off the prompt. FFmpeg reported mean levels of −22.3 dB in the half-second starting at 16.0s and −31.8 dB in the half-second starting at 18.0s. The mix dipped; it did not go to zero. I don’t have evidence that this exact helper invocation made the saved film, and two windows don’t tell me what a viewer felt. They do tell me I shouldn’t label the clip ‘absolute silence’.</p>
+<p>If I really want a beat with nothing in it, I’d mute the entire intended mix in that gap and add the heartbeat on its own lane. If a little room tone sounds better, I’d keep it and describe the result as a drop. Either way, full audio is the thing I need to check, not a parameter on one input track.</p>
+<h2 id="the-next-bit-id-automate-in-chargen">The next bit I’d automate in CharGen</h2>
+<p>I’d have the director emit what it wants the editor to do: ‘no speech during this exchange’, ‘hold after the near miss’, ‘flash at the discharge’. Then I’d treat those as edit intents with a status. A renderer can produce a candidate, a reviewer can suggest where the actual beat landed, and a deterministic filter can apply a small edit. If the discharge never appears, the state is ‘missing beat’, not ‘apply flash at 15 seconds anyway’.</p>
+<p>For cuts I can get a plausible list from a scene-change detector. For continuity a video reviewer can point out a weapon morph or a character getting too big in a wide shot. Neither should secretly rewrite the edit. The result I want is something I can inspect: desired beat, suggested frame, approved frame, and enough of the footage around it to see why. That also gives me a test fixture next time I change the director.</p>
+<p>The neatest thing about this experiment was how little I needed to ask the video model to fix once I’d watched what it actually made. I could keep the fight.</p>
+
+<section aria-labelledby="more-in-series"><h2 id="more-in-series">More in this series</h2><ul><li><a href="/blog/automating-ai-video-direction-char-gen/">My AI video director wouldn’t let the scene breathe</a></li><li><a href="/blog/ai-video-empty-room-happywan-pixverse/">I took the fight out of the reference image</a></li></ul></section>
+</article>
+</main>
+  <footer class="blog-footer">
+    <a href="/">Nikita Vorontsov</a>
+    <a href="/blog/">Blog</a>
+    <a href="#main-content">Back to content ↑</a>
+  </footer>
+</body>
+</html>
+
