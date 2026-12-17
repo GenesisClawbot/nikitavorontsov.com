@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f0e4">
+<title>My AI video director wouldn’t let the scene breathe | Nikita Vorontsov</title>
+<meta name="description" content="How I built an AI film director for CharGen, and what it took to turn one D&amp;D scene into a 24-second cut with actual changes of pace.">
+<link rel="canonical" href="https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/">
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/blog/blog.css?v=blog-presentation-3">
+<script defer src="/analytics.js"></script>
+<meta property="og:site_name" content="Nikita Vorontsov">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My AI video director wouldn’t let the scene breathe">
+<meta property="og:description" content="How I built an AI film director for CharGen, and what it took to turn one D&amp;D scene into a 24-second cut with actual changes of pace.">
+<meta property="og:url" content="https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wide shot of the party fighting in a vaulted dungeon, from the assembled 24-second film.">
+<meta name="twitter:image" content="https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/share.jpg">
+<meta name="twitter:image:alt" content="A wide shot of the party fighting in a vaulted dungeon, from the assembled 24-second film.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/#article", "headline": "My AI video director wouldn’t let the scene breathe", "description": "How I built an AI film director for CharGen, and what it took to turn one D&D scene into a 24-second cut with actual changes of pace.", "url": "https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/", "mainEntityOfPage": "https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/", "inLanguage": "en-GB", "author": {"@type": "Person", "name": "Nikita Vorontsov", "url": "https://nikitavorontsov.com/#about"}, "isPartOf": {"@id": "https://nikitavorontsov.com/blog/#blog"}, "keywords": ["AI video", "CharGen", "Evals", "D&D"], "timeRequired": "PT9M", "image": ["https://nikitavorontsov.com/blog/automating-ai-video-direction-char-gen/share.jpg"]}</script>
+</head>
+<body class="blog-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header blog-header">
+    <a class="wordmark" href="/" aria-label="Nikita Vorontsov home">NV<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="/#work">Work</a>
+      <a href="/#experiments">Experiments</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#about">About</a>
+      <a class="contact-link" href="mailto:nikitavorontsov@hotmail.com">Let’s talk
+        <img class="icon" src="/assets/home/icons/arrow-up-right.svg" alt=""></a>
+    </nav>
+  </header>
+
+<main id="main-content" class="article-container">
+<nav class="post-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">AI video direction</li></ol></nav>
+<article class="blog-article" id="article" aria-labelledby="post-title">
+<header><p class="eyebrow byline">Nikita Vorontsov</p><h1 id="post-title">My AI video director wouldn’t let the scene breathe</h1><p class="subtitle"><em>How I built an AI film director for CharGen, and what it took to turn one D&amp;D scene into a 24-second cut with actual changes of pace.</em></p><div class="post-meta"><span>9 min read</span><ul class="post-tags" aria-label="Topics"><li>AI video</li><li>CharGen</li><li>Evals</li><li>D&amp;D</li></ul></div></header>
+<p>In one of my first CharGen films, a ship was supposed to shatter against a wall. It brushed the wall and carried on.</p>
+<p>I’d already spent fourteen seconds establishing the scene. By the time the ship got there, the voiceover was getting ahead of the pictures too. In the November bench notes, the third passage starts at 29.7 seconds. The shots it describes don’t start until 40.</p>
+<p>I was trying to turn a D&amp;D session into a short film. I could get images that looked right. What I couldn’t reliably get was a ship that hit a wall, broke, and stayed broken while the narration and the next shot caught up. That was the bit I needed to automate.</p>
+<figure>
+<video controls playsinline preload="none" poster="/blog/automating-ai-video-direction-char-gen/poster.svg" aria-label="The assembled 24-second film. It changes pace at 6s, holds at 18s and pulls back at 20.4s." style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#171613;border-radius:5px">
+<source src="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test3-tempo-curve-film.mp4" type="video/mp4">
+</video>
+<figcaption>
+The assembled 24-second film. It changes pace at 6s, holds at 18s and pulls back at 20.4s. <a href="https://charsheet-gen.s3.eu-west-2.amazonaws.com/research-packs/2026-12-16-video-studio-benchmarks/round9-viral-action-and-tempo/videos/s14-test3-tempo-curve-film.mp4">Open video</a>
+</figcaption>
+</figure>
+<h2 id="then-i-made-it-faster">Then I made it faster</h2>
+<p>By December I had a quick cut that was harder to follow. I tried two remakes. In A I kept the plan and keyframes and changed the instructions sent to the video model. In B I changed the plan and keyframes as well. A looked a lot like the baseline. I preferred B because I could follow what one action did to the next.</p>
+<p>The near-still time went from 3.6 seconds in the baseline to 1.8 in A and 3.0 in B, according to the internal review. The version I preferred had more near-still footage than A. That isn’t proof that I should add more holds: I changed several things in B. It was enough to make me stop treating stillness as one number I had to drive down.</p>
+<h2 id="how-my-prompt-talked-itself-out-of-a-pause">How my prompt talked itself out of a pause</h2>
+<p>Say you’re coming up to a door and you think something’s behind it. Three seconds to look at the door is fine. You’re waiting for something. Three seconds for a boot to hit the floor in the middle of a fight is a very long time to be looking at a boot.</p>
+<p>I went back to one snapshot of my Video Studio planner tests. One instruction the tests enforced was “A shot whose only content is a look, a pause or a wait is not a shot.” Another told the planner off for using words like “slowly” or “glides” in an action shot. The narration prompt warned against leaving a long unexplained stretch (it did make room for brief action-only passages). I can see why I wanted those constraints. A render where the characters just stand there for want of instructions is a waste. But the planner now has to negotiate with me to write a perfectly good shot of someone realising they’re about to die.</p>
+<p>It helped to split these timings apart. The provider can deliver a clip that’s long enough to contain several edits, or a clip I only want a second of. The director can say I need to <em>feel</em> the wait at the start, then get through the action quickly, then hold for a reaction. The assembled film has an actual timeline where I can check whether any of that happened.</p>
+<h2 id="i-started-planning-the-turn-in-the-scene">I started planning the turn in the scene</h2>
+<p>I used GPT‑6.3 Astra as the director in the workflow. It has the portraits and location images to look at, so it can refer to which way the opening faces or what’s already in the frame. That still leaves a rather large gap between “I can see the dungeon” and “I know when to cut.”</p>
+<p>The planning change was to give the director a choice of rhythms based on what the scene does. An escalating duel has time for a standoff and progressively quicker exchanges. A clue scene can let the camera drift, move through a few inserts and then wait on the realisation. For this film it was a slow approach, a sudden burst of action, a hold right before the outcome and a wider reveal.</p>
+<p>Here’s the intended shape of the 24-second edit. These are edit windows, not claims about where a video model reliably puts a cut:</p>
+<div style="overflow-x:auto"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Edit window</th>
+<th>What it needs to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–6s</td>
+<td>Give the party time to creep in and the viewer time to work out where they are.</td>
+</tr>
+<tr class="even">
+<td>6–18s</td>
+<td>Move through the action in short, readable beats. Leave the narrator out of the way.</td>
+</tr>
+<tr class="odd">
+<td>18–20.4s</td>
+<td>Hold on Shifty’s eye, the tentacle tip and the drop of brine between them.</td>
+</tr>
+<tr class="even">
+<td>20.4–24s</td>
+<td>Pull back to reveal how small the party is supposed to look in the room.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The action chapter is 12 seconds. Astra planned eight shots there, each 1.3–1.7 seconds. It pointed out a useful bit of arithmetic in its own notes: seven shots capped at 1.7 seconds only get you to 11.9. Seven <strong>cuts</strong>, on the other hand, are exactly what you need to produce eight shots. The final plan called for 12 shots and 11 cuts across three PixVerse V7 chapter generations.</p>
+<p>The action prompt gets fairly literal: “Keep the entry on the left and the main pool on the right. Maintain the same screen direction through the action. Use hard cuts. Give each shot one clear action and one visible result.” For the hold, it specifies the eye on one side of the frame, the tentacle on the other and a single suspended drop of brine in the one-inch gap. That gave me something I could actually look for in the rendered clip.</p>
+<p>That distinction between chapter and shot solved something practical. I can ask one provider to make an action passage, look at where it actually cut, and trim an opening hold or an ugly tail without changing the story plan. A director that writes timestamps needs a way to find out where the footage actually did the thing.</p>
+<h2 id="what-i-mean-by-a-readable-beat">What I mean by a readable beat</h2>
+<p>One prompt in my direction notes starts with a floor-level camera and Raven’s talon boot hitting a puddle close to the lens. That’s one thing to make and one thing an editor can find. A separate shot can bring a weapon right into the foreground. The next can show the railing bending or the floor splashing as the force goes somewhere. I can cut the little sequence together if each piece is usable.</p>
+<p>The staging matters here. In some earlier tries I gave the model a composed image of fighters already in a pose. The notes call the result <em>pose-hopping</em>: a clip starts moving, then spends part of its time holding or warping towards the pose I lovingly put in the reference. The alternative was a clean location image, plus neutral portraits of the one or two characters doing the work in that cut. That gives the model fewer things to match simultaneously. I kept composed frames for jobs where I really do want the composition pinned down.</p>
+<p>A good example of the other case is the pullback. The Round 9 review flags Raven at about 00:23 as oversized against the arena. The model had the portrait to tell it what the person looked like, but didn’t have a wide composition to tell it how big they should be. An image of the little figures on the bridge is much more direct supervision for that shot than another line about epic scale.</p>
+<p>So the director needs to do slightly more than write an eloquent prompt. It needs to decide which facts go in the prompt and which are easier to show in the input. Sometimes that means supplying more carefully staged artwork; sometimes it means taking the artwork away.</p>
+<h2 id="leave-a-few-jobs-for-the-editor">Leave a few jobs for the editor</h2>
+<p>At the freeze I wanted the sound to drop away and leave room for a heartbeat. I also wanted the narration to run at the ends of the film, rather than describing the action while it happened. Those are both easy to check when they live on the edit timeline. They’re rather less convenient to adjust if I ask the video provider to bake them into the take.</p>
+<p>The FFmpeg assembly helper can stitch the chapters, place the voiceover and apply level changes. It can also put a monochrome impact flash in the timeline without needing another generation. I have the helper and the finished film, but not the exact assembly command for this export. The final MP4 runs 24.02 seconds. In half-second windows, average audio level fell from −22.3 dBFS at 16 seconds to −31.8 at 18 seconds and −33.4 at 19 seconds. Quieter, certainly. “Dead-silent”, as the automated review called it, is a bit generous. The assembly helper can turn down the native track by about 28 dB during the hold, but that is a setting for one track, not a measurement of the final mix. Music, heartbeat and narration have their own levels.</p>
+<p>I also wanted checks that look at the <em>output</em>. I can count candidate scene changes and measure the audio envelope without asking a model whether it feels exciting. Automated video QC can separately flag things like an annotation that leaked from a reference, or suggest where to trim a take. Gemini Hydrogen’s review counted 11 cuts, the number Astra planned. It also flagged Raven turning huge relative to the rest of the party in the final pullback. That is a better reason to keep the QC output than a nice pacing score: the cut count looks entirely respectable and you still have something specific to fix. I’d still watch the cut. A scene-change detector can fire on a flash, and neither a cut count nor a model rating tells me whether a viewer understood what happened.</p>
+<h2 id="what-id-test-next">What I’d test next</h2>
+<p>The Round 9 film is a worked example of the pipeline. I changed more than one thing on the way here, so I wouldn’t use it to claim variable timing alone made the result better, or that an automated director will reliably get it right. There’s a simpler test I’d like to run: take the same footage, make one even-tempo edit and one that changes pace around the story beats, and keep the total running time and soundtrack matched. Show the two cuts without saying which is which and ask people when they realised the party was in trouble. At least then I’d learn whether the edit actually makes the story clearer.</p>
+<p>The useful thing I can take back to CharGen now is to stop turning a provider’s clip length into a directing rule. The director can plan around the actual story, the renderer can make the bits it’s good at, and the editor can put the moment of quiet exactly where it belongs. I still get to decide if the railing bend looks daft.</p>
+<h2 id="chapter-prompts">The three chapter prompts</h2>
+<p>These are the saved director outputs, not a record of every provider setting or a claim that the takes obeyed them.</p>
+<details>
+<summary>
+Chapter 1: approach (full saved prompt)
+</summary>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PIXVERSE V7 | CHAPTER 1 | EXACT DURATION: 6.0 SECONDS | 2 SHOTS | 16:9 | 24 FPS
+
+Create a dark fantasy film from the supplied tabletop session recap. Use realistic materials, controlled movement and original character designs. Set the scene inside a living fortress with curved shell walls, wet bronze structures and a deep pool of green brine. Use cold blue shadows, dim amber lamps and faint violet psychic light. Keep the bridge and chamber layout consistent across all chapters.
+
+CHARACTER CONTINUITY: Eliseo wears a dark blue coat with brass trim. Lilith takes the form of a small swarm of golden bees. Raven wears dark steel armor and a red shoulder cloth. The ruby-scaled guard has a broad reptilian head and heavy bronze armor. Keep these designs fixed.
+
+SHOT 1 | 0.0 TO 3.0 SECONDS | SLOW PUSH.
+Place a 50 mm camera at the height of a wet bronze ventilation grate. Move forward slowly. Keep the near bars large and soft. Follow Lilith&#x27;s bees through the narrow gaps. One bee lands on a wet bar. Shift focus beyond the grate. Reveal a narrow bronze bridge above green brine. A huge shadow moves below the surface. Do not reveal the full creature.
+
+HARD CUT AT 3.0 SECONDS.
+
+SHOT 2 | 3.0 TO 6.0 SECONDS | SLOW PUSH AND ALERT.
+Place a 35 mm camera behind Eliseo. His hand draws a pale rectangular door over the reinforced vent. The outline becomes solid oak. A real brass knob forms close to the lens. The door opens into the chamber. At exactly 5.2 seconds, a ruby-scaled guard turns and looks directly at the party. Its pupils contract. Hold its alert expression for the last 0.8 seconds.
+
+AUDIO: Low sub-bass dungeon drone. Quiet water drops. Faint bee hum. Dry drawing sound. Wood settling. Brass latch click. At 5.2 seconds, add a sharp metal scrape and a short psychic alarm. Use one hushed narrator sentence from 0.4 to 4.6 seconds: &quot;The Elder Brain claimed a soul that one of them carried.&quot; Stop the drone at 6.0 seconds.
+
+CONSTRAINTS: Exactly two shots. No intermediate cuts. No combat before the alert. No extra dialogue. No captions. No text. No logos. No camera shake. No full view of the Elder Brain. End on the alerted guard.</code></pre>
+</details>
+<details>
+<summary>
+Chapter 2: action (full saved prompt)
+</summary>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PIXVERSE V7 | CHAPTER 2 | EXACT DURATION: 12.0 SECONDS | 8 SHOTS | 16:9 | 24 FPS
+
+Continue directly from the open wooden door and the alerted ruby-scaled guard. Use the same wet bronze bridge, curved shell walls, green brine, amber lamps and violet psychic light. Keep the entry on the left and the main pool on the right. Maintain the same screen direction through the action. Use hard cuts. Give each shot one clear action and one visible result. Use strong foreground scale, short camera moves and real material deformation.
+
+CHARACTER CONTINUITY: Raven wears dark steel armor and a red shoulder cloth. Lilith has returned to human form and wears a dark green cloak with small gold clasps. Shifty is a lean adventurer with short dark hair, a gray scarf and a brown leather coat. Germir wears bronze armor with a blue sash. Ruby-scaled guards wear heavy bronze armor. The pale psychic guards have elongated heads, dark eyes, four short mouth-tentacles and layered black robes. Use original designs. The Elder Brain has a huge violet-gray surface with deep folds and thick, dark tentacles. Do not reveal its complete size in this chapter.
+
+SHOT 1 | LOCAL 0.0 TO 1.3 SECONDS | GLOBAL 6.0 TO 7.3.
+Floor-level 24 mm camera. Raven charges through the door. His leading boot passes inches from the lens and strikes a wet bronze plate. Water sprays forward. Track backward.
+
+HARD CUT.
+
+SHOT 2 | LOCAL 1.3 TO 2.7 SECONDS | GLOBAL 7.3 TO 8.7.
+Use an 18 mm camera next to the rail. The ruby-scaled guard&#x27;s armored hands fill the foreground. The guard swings a greatsword. Raven runs past. The blade misses him and dents the bronze rail. Show the metal bend and small fragments scatter.
+
+HARD CUT.
+
+SHOT 3 | LOCAL 2.7 TO 4.2 SECONDS | GLOBAL 8.7 TO 10.2.
+Use a 20 mm camera beside a control pedestal. Raven&#x27;s armored shoulder crosses the foreground. He knocks a pale psychic guard away from its controls. The guard falls backward over the bridge edge. The pedestal shakes.
+
+HARD CUT.
+
+SHOT 4 | LOCAL 4.2 TO 5.6 SECONDS | GLOBAL 10.2 TO 11.6.
+Place a 28 mm camera just above the green brine. The falling guard hits the pool. A large splash covers the lower frame. A thick tentacle rises behind the splash and closes around Raven&#x27;s torso. His boots leave the bridge.
+
+HARD CUT.
+
+SHOT 5 | LOCAL 5.6 TO 7.3 SECONDS | GLOBAL 11.6 TO 13.3.
+Use an 18 mm lens near Raven&#x27;s raised gauntlet. His hand appears large in the foreground. Follow one short downward strike against the tentacle. Its surface compresses. Brine sprays outward. The tentacle tightens. Raven remains captive.
+
+HARD CUT.
+
+SHOT 6 | LOCAL 7.3 TO 8.9 SECONDS | GLOBAL 13.3 TO 14.9.
+Use a 32 mm camera across the bridge. Follow fresh wet footprints from invisible Germir. A psychic pulse stops the charge. Germir becomes visible in mid-stride. A ruby-scaled guard stands behind him. Two dead, four-legged brain creatures remain still beside the bent rail.
+
+HARD CUT.
+
+SHOT 7 | LOCAL 8.9 TO 10.5 SECONDS | GLOBAL 14.9 TO 16.5.
+Use a 24 mm camera facing Lilith and Shifty. A violet psychic discharge crosses the bridge toward the lens. At the peak, insert exactly two consecutive high-contrast monochrome frames. Show white lightning against black figures. Restore full color immediately. Lilith and Shifty become rigid. Shifty&#x27;s eyes open wide.
+
+HARD CUT.
+
+SHOT 8 | LOCAL 10.5 TO 12.0 SECONDS | GLOBAL 16.5 TO 18.0.
+Place a 16 mm camera beside Shifty&#x27;s cheek. A second pale psychic guard lunges toward him. Its mouth-tentacles spread toward the lens. Use extreme foreground scale. Push toward Shifty&#x27;s wide eye. Stop before physical contact. Preserve a one-inch gap for the next chapter.
+
+AUDIO: NO NARRATOR. NO VOICEOVER. NO DIALOGUE. Use fast low drums and rhythmic metal impacts. Add boot strikes, a blade rush, bending bronze, an armor impact, a heavy brine splash, a wet tentacle snap, a dense impact, electrical pressure and a sharp psychic lightning crack. Synchronize each impact with its visible cause. Stop all audio at exactly 12.0 seconds.
+
+CONSTRAINTS: Exactly eight shots. No dissolves. No slow motion. No long grappling sequence. No extra limbs. No character duplication. No change of clothing. No successful grip on Shifty. Do not free Raven. Do not kill the Elder Brain. No captions, text or logos.</code></pre>
+</details>
+<details>
+<summary>
+Chapter 3: hold and reveal (full saved prompt)
+</summary>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>PIXVERSE V7 | CHAPTER 3 | EXACT DURATION: 6.0 SECONDS | 2 SHOTS | 16:9 | 24 FPS
+
+Continue from the final frame of Chapter 2. Maintain the same character faces, clothing, creature designs, lighting and bridge layout. This chapter has one absolute freeze and one continuous crane pullback. Do not insert any other shot.
+
+SHOT 1 | LOCAL 0.0 TO 2.4 SECONDS | GLOBAL 18.0 TO 20.4 | ABSOLUTE FREEZE.
+Use a 100 mm macro lens in profile. Fill the left half of the frame with Shifty&#x27;s wide eye. Place the nearest mouth-tentacle tip on the right. Show a clear one-inch air gap between the tip and his eye. Suspend a single drop of green brine in the gap. Reflect faint violet light in his pupil. Keep both the eye and the tentacle tip sharp.
+
+Freeze the exact image for 2.4 seconds. No blinking. No breathing. No tentacle movement. No liquid movement. No particle movement. No camera drift. No focus change. No light change. The guard fails to seize Shifty. Do not show contact or injury.
+
+AUDIO FOR SHOT 1: Remove all battle sound at the first frame. Use complete silence from local 0.0 to 0.8 seconds. Play one slow heartbeat at local 0.8 seconds. End it by local 1.5 seconds. Use complete silence until local 2.4 seconds. No narration.
+
+SHOT 2 | LOCAL 2.4 TO 6.0 SECONDS | GLOBAL 20.4 TO 24.0 | HIGH CRANE PULLBACK.
+Start from the same eye and tentacle alignment. Release the freeze. Pull back and rise in one smooth camera move. Let the mouth-tentacles fall short of Shifty&#x27;s face. He remains stunned and free. Reveal Lilith rigid beside him in her dark green cloak. Reveal Germir exposed on the bridge. Show the bent bronze rail and two dead brain creatures. Reveal Raven in dark steel armor with his red shoulder cloth. A massive tentacle still holds him above the brine.
+
+Continue to rise. Reveal the complete chamber. A colossal violet-gray Elder Brain fills the far side of the green pool. Deep folds cover its wet surface. Thick tentacles extend from the pool to the bridge. One faint pulse crosses the living Brain. Make the party small against its size. End with the bridge in the lower third and the undefeated Brain above it. Keep Raven visible in its grip. Cut to black at exactly 6.0 seconds.
+
+AUDIO FOR SHOT 2: At local 2.4 seconds, start a deep orchestral swell. Use one clear narrator question: &quot;Can the party stop the Elder Brain with Raven trapped and Lilith and Shifty stunned?&quot; Deliver the question with controlled urgency. Finish by local 6.0 seconds. Add one low psychic pulse beneath the final words. No other voices.
+
+CONSTRAINTS: Exactly two shots. No intermediate cuts. No new attack. No successful grip on Shifty. No rescue. No victory. No death of a party member. No camera shake. No captions, text or logos.</code></pre>
+</details>
+
+<section aria-labelledby="more-in-series"><h2 id="more-in-series">More in this series</h2><ul><li><a href="/blog/ai-video-empty-room-happywan-pixverse/">I took the fight out of the reference image</a></li><li><a href="/blog/ai-video-ffmpeg-two-frame-impact/">I asked the video model for two black-and-white frames</a></li></ul></section>
+</article>
+</main>
+  <footer class="blog-footer">
+    <a href="/">Nikita Vorontsov</a>
+    <a href="/blog/">Blog</a>
+    <a href="#main-content">Back to content ↑</a>
+  </footer>
+</body>
+</html>
+
