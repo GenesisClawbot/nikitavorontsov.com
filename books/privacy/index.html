@@ -17,12 +17,16 @@
 <main id="main">
 <nav aria-label="PageOtter support"><a href="/books/">Support</a> <a href="/books/privacy/" aria-current="page">Privacy</a> <a href="/books/delete-account/">Delete account</a></nav>
 <h1>PageOtter privacy policy</h1>
-<p class="meta">Last updated 19 October 2026</p>
+<p class="meta">Last updated 23 December 2026</p>
 <p>CharGen operates PageOtter. Contact us about privacy at <a href="mailto:contact@char-gen.com">contact@char-gen.com</a>. This policy covers the app and the support pages under nikitavorontsov.com/books/.</p>
 <h2>Your shelf and account</h2>
-<p>In guest mode, your book titles and authors, chapter progress, ratings, saved reminders, reading sessions, profile name and mood preferences are stored on your device. Looking up a reference sends your selected reference edition and reading boundary, the lookup or selected entry, and ordinary network metadata to our service. Guest mode does not mean all features work offline.</p>
+<p>In guest mode, your books (titles, authors, page and chapter progress, dates finished and ratings), yearly goal, saved reminders, reading sessions, profile name and mood preferences are stored on your device. Looking up a reference sends your selected reference edition and reading boundary, the lookup or selected entry, and ordinary network metadata to our service. Guest mode does not mean all features work offline.</p>
 <p>If you create an account, Supabase handles your email address, password authentication and session. Your shelf, profile, bookmarks and reading sessions are synced to your private cloud library. Account records also include an account identifier and operational timestamps. Your password is not included in that library or in an AI request.</p>
 <p>We use these records to provide the account, syncing and reading features you request. Providing an email address is necessary for an account; you can use guest tracking without one. Your library and ratings are not published as a public profile.</p>
+<h2>Finding books and covers</h2>
+<p>When you search for a book, the app sends the words you type straight to <a href="https://openlibrary.org/">Open Library</a>, a project of the Internet Archive. It also asks Open Library for covers as they appear on screen, and looks up covers for imported books by their ISBN. Those requests include ordinary network information such as your IP address. They do not include your name, email, account or the rest of your library. See the <a href="https://archive.org/about/terms">Internet Archive’s terms and privacy policy</a>.</p>
+<h2>Bringing books from Goodreads</h2>
+<p>If you choose a Goodreads export file, the app reads it on your device. The file is not uploaded. The book details it adds become part of your shelf, and are synced only if you have an account. Your written reviews and private notes in that file are not kept.</p>
 <h2>Questions and OpenAI</h2>
 <p>Before your first question, the app asks whether you want to allow AI questions. When allowed, our server sends OpenAI your current question, up to four earlier questions from the current conversation with references to their answers, and the checked book information available at your reading point. An earlier question that names someone may be kept to understand follow-ups. The request does not automatically include your email, profile or reading-session history. Information you type into a question is still part of the question, so avoid personal or sensitive details.</p>
 <p>OpenAI selects from checked reference statements. We request that the response is not stored as a saved API response, and do not create a persistent AI conversation. The current app keeps the open conversation in memory rather than in your synced library.</p>
@@ -31,6 +35,7 @@
 <h2>Service providers and support</h2>
 <ul>
 <li><strong>Supabase</strong> provides account authentication, the private library database and the app’s server endpoints. Requests involve network and security metadata such as IP addresses. See <a href="https://supabase.com/privacy">Supabase’s privacy information</a>.</li>
+<li><strong>Open Library (Internet Archive)</strong> answers book searches and supplies covers, as described above.</li>
 <li><strong>Amazon Web Services SES</strong> delivers confirmation and recovery emails, including the recipient address, message and delivery metadata. See <a href="https://aws.amazon.com/privacy/">AWS privacy information</a>.</li>
 <li><strong>OpenAI</strong> processes optional questions as described above.</li>
 <li><strong>Support email</strong> contains your address, message and any attachments you choose to send. We use it to handle your request. Please do not send passwords or authentication links.</li>
